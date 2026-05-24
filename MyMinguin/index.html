@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เช็ค Status / ช่องทางติดต่อแอต @_MinnDubu_</title>
+    <style>
+        /* 🎨 สไตล์การตกแต่งหน้าเว็บ (CSS) - สไตล์ Linktree มินิมอล */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #bed2eb;
+            /* สีพื้นหลังนวลๆ สไตล์มินิมอล */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 580px;
+            /* จำกัดความกว้างให้พอดีกับหน้าจอมือถือ */
+            text-align: center;
+        }
+
+        /* ส่วนโปรไฟล์บนสุด */
+        .profile-img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 16px;
+        }
+
+        .username {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .bio {
+            font-size: 14px;
+            color: #474747;
+            margin-bottom: 32px;
+        }
+
+        /* ส่วนของปุ่มลิงก์ต่างๆ */
+        .links-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .link-btn {
+            background-color: #fffcf3;
+            color: #222;
+            padding: 16px 20px;
+            border-radius: 30px;
+            /* ปุ่มโค้งมน */
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ส่วนตารางเช็คสถานะจาก Google Sheet */
+        .sheet-section {
+            background: #fffcf3;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .sheet-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #444;
+            text-align: left;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #faf9f6;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            background: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+    </style>
+    <!-- แปะลิงก์นี้ไว้ในแท็ก <head> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- 1. ส่วนโปรไฟล์ (เปลี่ยนรูปและข้อความตรงนี้ได้เลย) -->
+        <!-- <img src="https://x.com/_MinnDubu_/photo" alt="Profile" class="profile-img"> -->
+        <!-- เรียกใช้รูปภาพที่อยู่ในโฟลเดอร์เดียวกัน -->
+        <img src="logo1.jpg" alt="Profile" class="profile-img">
+        <div class="username">@_MinnDubu_</div>
+        <div class="bio">เช็ค Status / ช่องทางติดต่อแอต
+            @_MinnDubu_<br>มีข้อสงสัยหรือติดปัญหาอะไรติดต่อได้จากด้านล่างเลยค่า</div>
+
+        <!-- 2. ส่วนปุ่มกดต่างๆ -->
+        <div class="links-group">
+            <div class="links-group">
+                <a href="https://x.com/_MinnDubu_" target="_blank" class="link-btn">
+                    <i class="fa-brands fa-x-twitter" style="color: #000000; margin-right: 8px;"></i> Twitter (X)
+                </a>
+                <a href="https://www.facebook.com/minkung.6310" target="_blank" class="link-btn">
+                    <i class="fa-brands fa-facebook" style="color: #1877F2; margin-right: 8px;"></i> Facebook
+                </a>
+                <a href="https://docs.google.com/spreadsheets/d/1PCzJKrcraSXgCD86TvB9kRSOom8pWiLuXnsxqN0EFxk/edit?gid=1677545271#gid=1677545271"
+                    target="_blank" class="link-btn">
+                    <i class="fa-brands fa-google" style="color: #f4b400; margin-right: 8px;"></i> Google Sheet Status
+                </a>
+            </div>
+        </div>
+
+        <!-- 3. ส่วนตารางดึงข้อมูลสถานะจาก Google Sheet -->
+        <div class="sheet-section">
+            <div class="sheet-title">อัปเดตสถานะทั้งหมด</div>
+            <div id="loading" style="font-style: italic; color: #999; font-size: 14px;">กำลังโหลดข้อมูล รอสักครู่ค่า
+            </div>
+            <div class="table-wrapper">
+                <table id="data-table" style="display: none;">
+                    <thead>
+                        <tr id="table-header"></tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. สคริปต์ดึงข้อมูลจาก Google Sheet -->
+    <script>
+        // 🛠️ เอา Sheet ID และชื่อ Sheet ของคุณมาใส่ตรงนี้
+        const SHEET_ID = '1PCzJKrcraSXgCD86TvB9kRSOom8pWiLuXnsxqN0EFxk';
+        const SHEET_TITLE = 'All_status';
+
+        // ใช้รูปแบบลิงก์ gviz แบบเดิม เพื่อให้ Google ส่งข้อมูลกลับมาเป็น JSON ครับ
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_TITLE)}`;
+        fetch(url)
+            .then(res => res.text())
+            .then(data => {
+                const jsonString = data.substring(data.indexOf("{"), data.lastIndexOf("}") + 1);
+                const jsData = JSON.parse(jsonString);
+                const rows = jsData.table.rows;
+                const cols = jsData.table.cols;
+
+                // สร้างหัวตาราง
+                const headerRow = document.getElementById('table-header');
+                cols.forEach(col => {
+                    if (col.label) {
+                        const th = document.createElement('th');
+                        th.innerText = col.label;
+                        headerRow.appendChild(th);
+                    }
+                });
+
+                // ใส่ข้อมูลตาราง
+                const tableBody = document.getElementById('table-body');
+                rows.forEach(row => {
+                    const tr = document.createElement('tr');
+                    row.c.forEach(cell => {
+                        const td = document.createElement('td');
+                        td.innerText = cell ? cell.v : '-';
+                        tr.appendChild(td);
+                    });
+                    tableBody.appendChild(tr);
+                });
+
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('data-table').style.display = 'table';
+            })
+            .catch(err => {
+                document.getElementById('loading').innerText = 'ไม่สามารถดึงข้อมูลได้ (เช็คการแชร์ของ Sheet)';
+            });
+    </script>
+
+</body>
+
+</html>
